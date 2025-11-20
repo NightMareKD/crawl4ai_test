@@ -1,0 +1,64 @@
+# Target Sites Configuration
+# Define all sites you want to scrape with their specific rules
+
+crawler_settings:
+  user_agent: "HealthDataBot/1.0 (+https://yoursite.com/bot)"
+  respect_robots_txt: true
+  default_delay: 2.0  # seconds between requests (fallback if no Crawl-delay)
+  max_concurrent_requests: 3
+  timeout: 30
+
+target_sites:
+  - name: "Epidemiology Unit Sri Lanka"
+    base_url: "https://www.epid.gov.lk"
+    description: "COVID-19 and disease surveillance data"
+    allowed_paths:
+      - "/news"
+      - "/web/index.php"
+      - "/web/index.php?option=com_content&view=article"
+    excluded_paths:
+      - "/admin"
+      - "/user"
+    fields_to_extract:
+      - title
+      - date
+      - body
+      - attachments
+    
+  - name: "Lady Ridgeway Hospital"
+    base_url: "https://lrh.health.gov.lk"
+    description: "Children's hospital news and updates"
+    allowed_paths:
+      - "/news"
+      - "/press-releases"
+    excluded_paths:
+      - "/admin"
+    fields_to_extract:
+      - title
+      - date
+      - body
+      - author
+    
+  - name: "Ministry of Health Sri Lanka"
+    base_url: "https://health.gov.lk"
+    description: "Official health ministry announcements"
+    allowed_paths:
+      - "/news"
+      - "/press-releases"
+      - "/circulars"
+    excluded_paths:
+      - "/admin"
+      - "/login"
+    fields_to_extract:
+      - title
+      - published_date
+      - body
+      - attachments
+      - category
+
+# Legal & Compliance Notes:
+# - Always check robots.txt before crawling
+# - Respect Crawl-delay directives
+# - Review Terms of Service for each site
+# - Don't scrape personal or protected data
+# - Identify your bot with proper User-Agent
